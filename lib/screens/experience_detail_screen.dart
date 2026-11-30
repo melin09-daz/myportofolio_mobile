@@ -37,9 +37,7 @@ class _ExperienceDetailScreenState extends State<ExperienceDetailScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Hapus Pengalaman'),
-        content: Text(
-          'Yakin ingin menghapus "${widget.experience.title}"?',
-        ),
+        content: Text('Yakin ingin menghapus "${widget.experience.title}"?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
@@ -166,10 +164,7 @@ class _ExperienceDetailScreenState extends State<ExperienceDetailScreen> {
               ),
             ],
             const SizedBox(height: 12),
-            Text(
-              'Deskripsi',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+            Text('Deskripsi', style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 4),
             Text(experience.description),
             const SizedBox(height: 12),

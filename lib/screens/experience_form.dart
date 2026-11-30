@@ -155,9 +155,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
         context: context,
         builder: (dialogContext) => AlertDialog(
           title: const Text('Pengalaman berhasil disimpan!'),
-          content: Text(
-            '"${created.title}" sudah tersimpan di server.',
-          ),
+          content: Text('"${created.title}" sudah tersimpan di server.'),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
@@ -304,8 +302,7 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                 controller: _descriptionController,
                 maxLines: 4,
                 decoration: _decoration('Deskripsi'),
-                validator: (v) =>
-                    _validateRequired(v, 'Deskripsi', max: 1000),
+                validator: (v) => _validateRequired(v, 'Deskripsi', max: 1000),
               ),
               const SizedBox(height: 24),
               ElevatedButton(

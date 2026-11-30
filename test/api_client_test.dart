@@ -52,65 +52,67 @@ void main() {
       expect(experiences.first.starCount, 2);
     });
 
-    test('createExperience sends Token header and omits read-only fields',
-        () async {
-      final mockClient = MockClient((request) async {
-        expect(request.method, 'POST');
-        expect(request.url.toString(), '$baseUrl/api/v1/experiences/');
-        expect(request.headers['Authorization'], 'Token secret-token');
-        expect(
-          request.headers['Content-Type'],
-          'application/json; charset=UTF-8',
+    test(
+      'createExperience sends Token header and omits read-only fields',
+      () async {
+        final mockClient = MockClient((request) async {
+          expect(request.method, 'POST');
+          expect(request.url.toString(), '$baseUrl/api/v1/experiences/');
+          expect(request.headers['Authorization'], 'Token secret-token');
+          expect(
+            request.headers['Content-Type'],
+            'application/json; charset=UTF-8',
+          );
+
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          expect(body['title'], 'Research Assistant');
+          expect(body['category'], 'research');
+          expect(body['start_month'], 1);
+          expect(body['start_year'], 2026);
+          expect(body['is_ongoing'], isTrue);
+          expect(body.containsKey('id'), isFalse);
+          expect(body.containsKey('period_display'), isFalse);
+          expect(body.containsKey('star_count'), isFalse);
+
+          return http.Response(
+            jsonEncode({
+              'id': 'exp-2',
+              'title': 'Research Assistant',
+              'description': 'Assisted with ML experiments.',
+              'category': 'research',
+              'start_month': 1,
+              'start_year': 2026,
+              'end_month': null,
+              'end_year': null,
+              'is_ongoing': true,
+              'logo': '',
+              'period_display': 'Januari 2026 - Sekarang (Sedang berlangsung)',
+              'star_count': 0,
+              'is_starred': false,
+              'starred_by_names': '',
+            }),
+            201,
+          );
+        });
+
+        final api = ApiClient(client: mockClient, baseUrl: baseUrl);
+        final created = await api.createExperience(
+          const Experience(
+            id: 'ignored-id',
+            title: 'Research Assistant',
+            description: 'Assisted with ML experiments.',
+            category: 'research',
+            startMonth: 1,
+            startYear: 2026,
+            isOngoing: true,
+          ),
+          token: 'secret-token',
         );
 
-        final body = jsonDecode(request.body) as Map<String, dynamic>;
-        expect(body['title'], 'Research Assistant');
-        expect(body['category'], 'research');
-        expect(body['start_month'], 1);
-        expect(body['start_year'], 2026);
-        expect(body['is_ongoing'], isTrue);
-        expect(body.containsKey('id'), isFalse);
-        expect(body.containsKey('period_display'), isFalse);
-        expect(body.containsKey('star_count'), isFalse);
-
-        return http.Response(
-          jsonEncode({
-            'id': 'exp-2',
-            'title': 'Research Assistant',
-            'description': 'Assisted with ML experiments.',
-            'category': 'research',
-            'start_month': 1,
-            'start_year': 2026,
-            'end_month': null,
-            'end_year': null,
-            'is_ongoing': true,
-            'logo': '',
-            'period_display': 'Januari 2026 - Sekarang (Sedang berlangsung)',
-            'star_count': 0,
-            'is_starred': false,
-            'starred_by_names': '',
-          }),
-          201,
-        );
-      });
-
-      final api = ApiClient(client: mockClient, baseUrl: baseUrl);
-      final created = await api.createExperience(
-        const Experience(
-          id: 'ignored-id',
-          title: 'Research Assistant',
-          description: 'Assisted with ML experiments.',
-          category: 'research',
-          startMonth: 1,
-          startYear: 2026,
-          isOngoing: true,
-        ),
-        token: 'secret-token',
-      );
-
-      expect(created.id, 'exp-2');
-      expect(created.title, 'Research Assistant');
-    });
+        expect(created.id, 'exp-2');
+        expect(created.title, 'Research Assistant');
+      },
+    );
 
     test('deleteExperience sends DELETE with Token header', () async {
       final mockClient = MockClient((request) async {
